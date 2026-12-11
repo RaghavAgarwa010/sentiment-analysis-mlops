@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
 app=FastAPI(title="Sentiment Analysis API", lifespan=lifespan)
 
 @app.post("/predict", response_model=SentimentResponse)
-async def predict_endpoint(request: SentimentRequest, background_tasks: BackgroundTasks):
+def predict_endpoint(request: SentimentRequest, background_tasks: BackgroundTasks):
     try:
         predictor=model_store["predictor"]
         result = predictor(request.text, model_store["model"], model_store["tokenizer"])
