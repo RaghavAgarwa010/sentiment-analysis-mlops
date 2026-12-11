@@ -13,3 +13,4 @@ venv/
 mlflow.db
 src/utils/
 tests/
+models/

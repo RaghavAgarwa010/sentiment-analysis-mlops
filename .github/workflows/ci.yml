@@ -21,13 +21,9 @@ jobs:
       - name: install dependencies
         run: pip install -r requirements.txt
 
-      - name: Download model from Hugging Face Hub
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: |
-          python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Raghav0511/distilbert-sentiment-imdb', local_dir='models/distilbert-sentiment', token='${HF_TOKEN}')"
-
-      - name: running tests
+      - name: Run tests
+        env :
+          HF_TOKEN : ${{secrets.HF_TOKEN}}
         run: pytest
 
   docker-build:

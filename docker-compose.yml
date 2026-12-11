@@ -5,6 +5,7 @@ services:
       - HF_TOKEN=${HF_TOKEN}
     volumes:
       - prediction_logs:/app/logs
+      - model_cache:/app/models
     restart: unless-stopped
 
   streamlit:
@@ -30,3 +31,4 @@ services:
 
 volumes:
   prediction_logs:
+  model_cache:

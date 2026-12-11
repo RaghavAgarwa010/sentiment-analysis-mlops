@@ -60,4 +60,3 @@ async def predict_endpoint(request: SentimentRequest, background_tasks: Backgrou
     except Exception as e:
         logger.error(f"prediction failed: {e}")
         raise HTTPException(status_code=500,detail=str(e))
-    
