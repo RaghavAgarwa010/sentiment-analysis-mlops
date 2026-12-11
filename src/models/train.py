@@ -153,15 +153,21 @@ def train(args):
                 tokenizer.save_pretrained(MODEL_SAVE_PATH)
                 logger.info(f" new best  model saved (val_f1={best_val_f1: .4f})")
 
-        logger.info("── Final classification report (val) ──")
-        _, _, _, val_preds, val_labels= evaluate(model, val_loader, device)
+        logger.info("Reloading best checkpoint for final evaluation...")
+        model = DistilBertForSequenceClassification.from_pretrained(MODEL_SAVE_PATH)
+        model.to(device)
+
+        logger.info("── Final classification report (val, best model) ──")
+        _, _, _, val_preds, val_labels = evaluate(model, val_loader, device)
         logger.info(f"\n {classification_report(val_labels, val_preds, target_names=['negative', 'positive'])}")
+
+        mlflow.log_metric("best_val_f1", best_val_f1)
         mlflow.pytorch.log_model(
             model,
             artifact_path="model",
             serialization_format=mlflow.pytorch.SERIALIZATION_FORMAT_PICKLE,
         )
-        logger.info(f"MLFlow run complete. Best val_f1: {best_val_f1: .4f}")
+        logger.info(f"MLflow run complete. Best val_f1: {best_val_f1:.4f}")
 
 
 if __name__== "__main__":
