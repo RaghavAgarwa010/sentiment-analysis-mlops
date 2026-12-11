@@ -16,3 +16,8 @@ mlruns/
 .DS_Store
 Thumbs.db
 mlflow.db
+
+models/
+
+/logs/
+/reports/

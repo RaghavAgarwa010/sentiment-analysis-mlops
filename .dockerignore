@@ -14,3 +14,5 @@ mlflow.db
 src/utils/
 tests/
 models/
+logs/
+reports/
